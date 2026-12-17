@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SpendOptix – Discover Inventory</title>
+<meta name="claude:search" content="SpendOptix Inventory Explorer is a media planning dashboard for Indian advertising inventory. Planners filter OTT, CTV and web properties by platform, language, CPM and audience, compare reach and metro distribution, and open a drawer with demographics and estimation methodology. It looks like an ad-tech planning tool.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mu:#667085;--bd:#e3e6ee;--ac:#4f46e5;--ac2:#eef0ff;--ok:#12805c;--wa:#b45309;--bad:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12141b;--card:#1b1e28;--tx:#eceef4;--mu:#9aa1b2;--bd:#2c3040;--ac:#8b85ff;--ac2:#262a45;--ok:#4cc9a0;--wa:#f5b04c;--bad:#ff8a80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#12141b;--card:#1b1e28;--tx:#eceef4;--mu:#9aa1b2;--bd:#2c3040;--ac:#8b85ff;--ac2:#262a45;--ok:#4cc9a0;--wa:#f5b04c;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--bd)}
+h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 8px}.sub{color:var(--mu);font-size:13px}
+main{max-width:1250px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:7px 12px;cursor:pointer}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}.btn.on{background:var(--ac2);border-color:var(--ac);color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.f label{font-weight:600;font-size:12px;color:var(--mu);display:block;margin-bottom:4px}
+.opts{display:flex;flex-wrap:wrap;gap:4px}
+.o{border:1px solid var(--bd);border-radius:14px;padding:2px 9px;font-size:12px;cursor:pointer;background:var(--card)}
+.o.s{background:var(--ac);border-color:var(--ac);color:#fff}
+.chip{display:inline-flex;gap:6px;background:var(--ac2);color:var(--ac);border-radius:12px;padding:2px 9px;margin:2px;font-size:12px;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi b{font-size:26px;display:block}.kpi span{color:var(--mu);font-size:12px}
+.bar{display:grid;grid-template-columns:90px 1fr 120px;gap:8px;align-items:center;margin:4px 0;font-size:12px}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--ac)}.bar div{background:var(--ac2);border-radius:5px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:1000px}
+th,td{padding:8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}th{cursor:pointer;color:var(--mu);font-size:12px;user-select:none}
+tr.r:hover{background:var(--ac2);cursor:pointer}
+.tag{padding:1px 8px;border-radius:10px;font-size:11px;background:var(--ac2);color:var(--ac)}
+.High{color:var(--ok)}.Medium{color:var(--wa)}.Low{color:var(--bad)}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--card);border-left:1px solid var(--bd);box-shadow:-8px 0 30px #0004;overflow:auto;padding:18px;padding-top:calc(18px + env(safe-area-inset-top,0px));display:none;z-index:5}
+details{border:1px solid var(--bd);border-radius:8px;padding:6px 10px;margin:5px 0}summary{cursor:pointer}
+input[type=number],input[type=search],textarea{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px 8px}
+.note{color:var(--mu);font-size:12px}.warn{color:var(--wa);font-size:12px}
+</style></head><body>
+<header><div><h1>SpendOptix · Discover Inventory</h1><div class="sub">Find the right advertising inventory for your audience.</div></div>
+<div><button class="btn on" id="nv1">Inventory Explorer</button> <button class="btn" id="nv2">Shortlist (<span id="sc">0</span>)</button> <button class="btn" id="exp">Export CSV</button> <span class="sub" id="tot"></span></div></header>
+<main>
+<div class="card"><h2>Brief to filters</h2><textarea id="br" rows="2" style="width:100%" placeholder="e.g. Target premium women aged 25–34 in Delhi and Mumbai, Hindi or English video, CPM below ₹250"></textarea><br><button class="btn" id="bf">Suggest filters</button> <span class="note" id="bn"></span></div>
+<div class="card"><h2>Inventory filters</h2><div class="grid" id="f1"></div>
+<h2 style="margin-top:12px">Audience filters</h2><div class="grid" id="f2"></div>
+<div style="margin-top:12px"><button class="btn p" id="ap">Apply filters</button> <button class="btn" id="cl">Clear all</button> <span id="chips"></span></div></div>
+<div class="kpis"><div class="card kpi"><b id="k1"></b><span>Matching properties</span></div><div class="card kpi"><b id="k2"></b><span>Average CPM (arithmetic mean)</span></div><div class="card kpi"><b id="k3"></b><span>Filtered reach*</span></div><div class="card kpi"><b id="k4"></b><span>India reach* (selected properties)</span></div></div>
+<div class="note" style="margin:-6px 0 12px">*Sum of property audiences. Cross-platform overlap is NOT de-duplicated, so these are upper bounds, not unique users. Filtered reach assumes gender, age, income and geography are statistically independent (no joint data available).</div>
+<div class="card"><h2>Top 8 metro reach (current results)</h2><div id="mt"></div></div>
+<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center"><h2>Inventory results</h2><input type="search" id="q" placeholder="Search property name"></div>
+<div id="cmp"></div><div class="tw"><table id="tb"></table></div><div class="pg" id="pg"></div><div id="empty"></div></div>
+<div class="card"><h2>Data & CSV import</h2><div class="note" id="dq"></div><div class="note" id="vt"></div>
+<p class="note">Paste your full SpendOptix CSV (columns: Property, Type, CPM, Monthly users). Rows are normalised, de-duplicated by name+type, flagged for outliers, and profiled with the documented rules.</p>
+<textarea id="csv" rows="4" style="width:100%" placeholder="Property,Type,CPM,Monthly users&#10;JioHotstar,OTT,155,350M"></textarea><br><button class="btn" id="ld">Load CSV</button></div>
+<div class="card"><h2>Budget calculator</h2>Budget ₹ <input type="number" id="bu" value="100000"> CPM ₹ <input type="number" id="bc" value="100"> → <b id="bi"></b> impressions <span class="note">(Budget ÷ CPM × 1000)</span></div>
+</main>
+<aside id="dr"></aside>
+<script>
+const CITY=["Mumbai","Delhi","Bengaluru","Hyderabad","Chennai","Pune","Kolkata","Ahmedabad"],BASE=[9,8,7,4,4,3,3,2],ST={Maharashtra:[0,5],Karnataka:[2],"Delhi NCR":[1],Telangana:[3],"Tamil Nadu":[4],"West Bengal":[6],Gujarat:[7]};
+const AGES=["18–24","25–34","35–44","45–54","55+"],INCS=["Premium","Upper-Middle","Middle","Lower-Middle","Value"],
+INCR=["₹1,00,000+","₹60,000–99,999","₹30,000–59,999","₹15,000–29,999","Below ₹15,000"],GEN=["Male","Female","Unknown"];
+const OPT={plat:["Android","iOS","Web","CTV/Smart TV"],media:["Display","Video"],env:["App","OTT","CTV","Web/mWeb"],geo:["National","Top 8 metros",...CITY,...Object.keys(ST)],
+cat:["Sports","News","Kids","Entertainment","Music","Regional","Finance","Lifestyle","Gaming","Education","Shopping","Utilities"],
+lang:["Hindi","English","Tamil","Telugu","Kannada","Malayalam","Bengali","Marathi","Gujarati","Punjabi","Odia"],
+aff:["Cricket fans","Movie buffs","Auto intenders","Young parents","Tech enthusiasts","Fashion enthusiasts","News consumers","Gamers"],gen:GEN,age:AGES,inc:INCS};
+const LBL={plat:"Platform",media:"Media Type",env:"Environment",geo:"Geography",cat:"Content Category",lang:"Language",aff:"Affinity",gen:"Gender",age:"Age",inc:"Household Income"};
+const T={sports:{g:[72,24,4],a:[22,38,22,11,7],i:[12,22,32,22,12],aff:["Cricket fans","Auto intenders","Gamers"],cats:["Sports"],mf:1},
+news:{g:[64,32,4],a:[10,26,26,20,18],i:[8,18,32,26,16],aff:["News consumers","Auto intenders"],cats:["News"],mf:.8},
+finance:{g:[78,18,4],a:[8,36,28,17,11],i:[22,30,28,14,6],aff:["News consumers","Tech enthusiasts"],cats:["Finance","News"],mf:1.25},
+ent:{g:[52,43,5],a:[24,36,21,12,7],i:[14,24,32,20,10],aff:["Movie buffs","Fashion enthusiasts","Young parents"],cats:["Entertainment"],mf:1},
+drama:{g:[26,70,4],a:[18,34,26,14,8],i:[6,16,30,30,18],aff:["Movie buffs","Young parents","Fashion enthusiasts"],cats:["Entertainment"],mf:1}};
+const OV={jiohotstar:{t:"ent",g:[60,36,4],cats:["Sports","Entertainment","Kids"],aff:["Cricket fans","Movie buffs","Young parents","Auto intenders"],lang:["Hindi","English","Tamil","Telugu","Kannada","Malayalam","Bengali","Marathi"],plat:["Android","iOS","Web","CTV/Smart TV"]},
+dramabox:{t:"drama",lang:["Hindi","English","Tamil","Telugu"],plat:["Android","iOS"]},
+zee5:{t:"ent",lang:["Hindi","English","Tamil","Telugu","Kannada","Malayalam","Bengali","Marathi","Gujarati","Punjabi","Odia"],plat:["Android","iOS","Web","CTV/Smart TV"],cats:["Entertainment","Regional","News"]},
+moneycontrol:{t:"finance",lang:["English","Hindi"]},cricbuzz:{t:"sports",lang:["English","Hindi"]},aajtak:{t:"news",lang:["Hindi"],cats:["News","Regional"]}};
+const SEED="Property,Type,CPM,Monthly users\nJioHotstar,OTT,155,350M\nDramaBox,OTT,155,7.35M\nZEE5,OTT,180,79M\nMoneycontrol,Web,85,44.86M\nCricbuzz,Web,70,60M\nAaj Tak,Web,70,70M";
+let D=[],A={},S={},sort={k:"cpm",d:1},sl=new Set(),view="all",open=null,notes=[],pg=0;
+const $=id=>document.getElementById(id),sum=a=>a.reduce((x,y)=>x+y,0),fmt=n=>n>=1e7?(n/1e6).toFixed(1)+"M":n>=1e6?(n/1e6).toFixed(2)+"M":n>=1e3?(n/1e3).toFixed(0)+"K":Math.round(n);
+function pick(n){n=n.toLowerCase();return /cric|sport|espn|kabaddi/.test(n)?"sports":/news|tak|times|hindu|ndtv|express/.test(n)?"news":/money|financ|stock|econ|mint/.test(n)?"finance":/drama|short|reel/.test(n)?"drama":"ent"}
+function build(rows){notes=[];const seen={},out=[];const cp=rows.map(r=>r.cpm).filter(x=>x>0).sort((a,b)=>a-b),med=cp[Math.floor(cp.length/2)]||0;
+rows.forEach(r=>{const name=r.name.replace(/\s+/g," ").trim(),key=(name.replace(/[^a-z0-9]/gi,"")+"|"+r.type).toLowerCase();if(!name)return;
+if(seen[key]){notes.push(`Duplicate removed: ${name} (${r.type})`);return}seen[key]=1;
+if(!(r.users>0)){notes.push(`Excluded (missing/zero users, not fabricated): ${name}`);return}
+if(!(r.cpm>0)){notes.push(`Excluded (missing CPM, not fabricated): ${name}`);return}
+if(!["OTT","CTV","Web"].includes(r.type)){notes.push(`Excluded (unknown type "${r.type}"): ${name}`);return}
+const flags=[];if(med&&r.cpm>med*3)flags.push("CPM outlier (>3× median)");if(r.users>1400)flags.push("Users exceed India's population-scale plausibility");if(r.type==="CTV"&&r.users>100)flags.push("CTV users >100M looks implausible");
+const id=name.toLowerCase().replace(/[^a-z0-9]/g,""),o=OV[id]||{},tk=o.t||pick(name),t=T[tk],ty=r.type;
+const m=BASE.map(b=>+(b*t.mf*(ty==="CTV"?1.3:1)).toFixed(1));
+const known=!!OV[id],conf=flags.length?"Low":known?"Medium":"Low";
+const p={name,type:ty,cpm:r.cpm,users:r.users*1e6,plat:(ty==="OTT"&&o.plat)||(ty==="CTV"?["CTV/Smart TV"]:ty==="Web"?["Web"]:["Android","iOS","Web"]),
+media:ty==="Web"&&tk!=="news"?["Display"]:ty==="Web"?["Display","Video"]:["Video"],env:ty==="OTT"?["OTT","App"]:ty==="CTV"?["CTV"]:["Web/mWeb"],
+cats:o.cats||t.cats,lang:o.lang||["Hindi","English"],aff:o.aff||t.aff,g:o.g||t.g,a:t.a,i:t.i,m,floor:Math.min(r.cpm,Math.round(r.cpm*.65)),conf,flags,tk,known};
+out.push(p)});
+D=out;validate()}
+function cells(l){const o=[];let c="",q=0;for(const ch of l){if(ch=='"')q=!q;else if(ch==","&&!q){o.push(c.trim());c=""}else c+=ch}o.push(c.trim());return o}
+function parse(txt){return txt.trim().split(/\r?\n/).slice(1).filter(l=>l.trim()).map(l=>{const c=cells(l),u=c[3]||"",n=parseFloat(u.replace(/[^\d.]/g,""))||0,m=/b/i.test(u)?n*1000:/k/i.test(u)?n/1000:/m/i.test(u)?n:n>=1e5?n/1e6:n,t=(c[1]||"").trim().toUpperCase();return{name:c[0]||"",type:t==="WEB"?"Web":t,cpm:parseFloat((c[2]||"").replace(/[^\d.]/g,""))||0,users:m}})}
+function mk(){const e={};Object.keys(OPT).forEach(k=>e[k]=[]);e.min="";e.max="";return e}
+function pass(p,f,skip){const ch=(k,v)=>k===skip||!f[k].length||f[k].some(x=>v.includes(x));
+if(!ch("plat",p.plat)||!ch("media",p.media)||!ch("env",p.env)||!ch("cat",p.cats)||!ch("lang",p.lang)||!ch("aff",p.aff))return false;
+if(skip!=="geo"&&f.geo.length&&!f.geo.includes("National")&&!f.geo.includes("Top 8 metros")&&!f.geo.some(c=>CITY.includes(c)))return false;
+if(skip!=="cpm"){if(f.min!==""&&p.floor<+f.min)return false;if(f.max!==""&&p.floor>+f.max)return false}return true}
+function fr(p,f,geo=true){const sh=(k,idx)=>f[k].length?sum(f[k].map(x=>idx(x))):100;
+const g=sh("gen",x=>p.g[GEN.indexOf(x)])/100,a=sh("age",x=>p.a[AGES.indexOf(x)])/100,i=sh("inc",x=>p.i[INCS.indexOf(x)])/100;
+let gf=1;if(geo&&f.geo.length&&!f.geo.includes("National")){const ix=new Set();f.geo.forEach(c=>{if(c==="Top 8 metros")CITY.forEach((_,i)=>ix.add(i));else if(ST[c])ST[c].forEach(i=>ix.add(i));else ix.add(CITY.indexOf(c))});gf=sum([...ix].map(i=>p.m[i]))/100}
+return p.users*g*a*i*gf}
+function rows(){const f=A,q=$("q").value.toLowerCase();return D.filter(p=>pass(p,f)&&p.name.toLowerCase().includes(q)&&(view==="all"||sl.has(p.name+p.type))).map(p=>({p,fr:fr(p,f)}))}
+function chipsel(el,k){return `<div class="f"><label>${LBL[k]}</label><div class="opts">${OPT[k].map(o=>`<span class="o ${S[k].includes(o)?"s":""}" data-k="${k}" data-v="${o}">${o}</span>`).join("")}</div></div>`}
+function drawF(){$("f1").innerHTML=["plat","media","env","geo","cat","lang"].map(k=>chipsel(0,k)).join("")+`<div class="f"><label>Floor CPM (₹)</label><input type="number" id="mn" placeholder="min" value="${S.min}" style="width:80px"> – <input type="number" id="mx" placeholder="max" value="${S.max}" style="width:80px"></div>`;
+$("f2").innerHTML=["aff","gen","age","inc"].map(k=>chipsel(0,k)).join("");
+document.querySelectorAll(".o").forEach(e=>e.onclick=()=>{const a=S[e.dataset.k],v=e.dataset.v,i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);drawF()});
+$("mn").oninput=e=>S.min=e.target.value;$("mx").oninput=e=>S.max=e.target.value}
+function chips(){const c=[];Object.keys(OPT).forEach(k=>A[k].forEach(v=>c.push([k,v,`${LBL[k]}: ${v}`])));if(A.min!=="")c.push(["min","","Floor ≥ ₹"+A.min]);if(A.max!=="")c.push(["max","","Floor ≤ ₹"+A.max]);
+$("chips").innerHTML=c.map(([k,v,t],i)=>`<span class="chip" data-i="${i}">${t} ✕</span>`).join("");
+document.querySelectorAll(".chip").forEach(e=>e.onclick=()=>{const [k,v]=c[+e.dataset.i];if(k==="min"||k==="max"){A[k]="";S[k]=""}else{A[k]=A[k].filter(x=>x!==v);S[k]=S[k].filter(x=>x!==v)}drawF();render()});return c}
+const COLS=[["name","Property"],["type","Type"],["plat","Platform",1],["media","Media",1],["cats","Category",1],["lang","Languages",1],["cpm","CPM ₹",2],["floor","Floor CPM ₹",2],["users","India reach",2],["fr","Filtered reach",2],["metro","Metro reach %",2],["male","Male %",2],["fem","Female %",2],["a2","Age 25–34 %",2],["inc1","Premium %",2],["conf","Confidence"]];
+function val(r,k){const p=r.p;return k==="fr"?r.fr:k==="metro"?sum(p.m):k==="male"?p.g[0]:k==="inc1"?p.i[0]:k==="fem"?p.g[1]:k==="a2"?p.a[1]:k==="plat"||k==="media"||k==="cats"||k==="lang"?p[k].join(", "):p[k]}
+function render(){const c=chips(),R=rows();R.sort((x,y)=>{const a=val(x,sort.k),b=val(y,sort.k);return(typeof a==="number"?a-b:String(a).localeCompare(b))*sort.d});
+const np=Math.max(1,Math.ceil(R.length/10));if(pg>=np)pg=0;const P=R.map(r=>r.p);$("tot").textContent=D.length+" properties available";$("sc").textContent=sl.size;
+$("k1").textContent=P.length;$("k2").textContent=P.length?"₹"+Math.round(sum(P.map(p=>p.cpm))/P.length):"–";$("k3").textContent=fmt(sum(R.map(r=>r.fr)));$("k4").textContent=fmt(sum(P.map(p=>p.users)));
+const base=R.map(r=>fr(r.p,A,false)),tot=sum(base);
+$("mt").innerHTML=CITY.map((c,i)=>{const v=sum(R.map((r,j)=>base[j]*r.p.m[i]/100)),pc=tot?v/tot*100:0;return `<div class="bar"><span>${c}</span><div><i style="width:${Math.min(100,pc*2.2)}%"></i></div><span>${fmt(v)} · ${pc.toFixed(1)}%</span></div>`}).join("");
+$("tb").innerHTML="<tr><th></th>"+COLS.map(([k,l,n])=>`<th data-k="${k}">${l}${sort.k===k?(sort.d>0?" ▲":" ▼"):""}</th>`).join("")+"<th>Action</th></tr>"+R.slice(pg*10,pg*10+10).map((r,i0)=>{const i=i0+pg*10,p=r.p,id=p.name+p.type;return `<tr class="r" data-i="${i}"><td><input type="checkbox" class="sk" data-id="${id}" ${sl.has(id)?"checked":""}></td><td><b>${p.name}</b>${p.flags.length?` <span class="warn" title="${p.flags}">⚠</span>`:""}</td><td>${p.type}</td><td>${p.plat.join(", ")}</td><td>${p.media.join(", ")}</td><td>${p.cats.join(", ")}</td><td>${p.lang.length>3?p.lang.slice(0,3).join(", ")+" +"+(p.lang.length-3):p.lang.join(", ")}</td><td>₹${p.cpm}</td><td>₹${p.floor}</td><td>${fmt(p.users)}</td><td>${fmt(r.fr)}</td><td>${sum(p.m).toFixed(0)}%</td><td>${p.g[0]}%</td><td>${p.g[1]}%</td><td>${p.a[1]}%</td><td>${p.i[0]}%</td><td class="${p.conf}">${p.conf}</td><td><span class="tag">Details</span></td></tr>`}).join("");
+document.querySelectorAll("th[data-k]").forEach(e=>e.onclick=()=>{const k=e.dataset.k;sort={k,d:sort.k===k?-sort.d:1};render()});
+document.querySelectorAll("tr.r").forEach(e=>e.onclick=ev=>{if(ev.target.classList.contains("sk")){const id=ev.target.dataset.id;ev.target.checked?sl.add(id):sl.delete(id);$("sc").textContent=sl.size;return}show(R[+e.dataset.i])});
+window.CUR=R;
+$("pg").innerHTML=np>1?Array.from({length:np},(_,i)=>`<button class="btn ${i===pg?"on":""}" data-p="${i}">${i+1}</button> `).join("")+` <span class="note">${R.length} results</span>`:"";
+document.querySelectorAll("[data-p]").forEach(e=>e.onclick=()=>{pg=+e.dataset.p;render()});
+const sp=D.filter(p=>sl.has(p.name+p.type));
+$("cmp").innerHTML=view==="sl"&&sp.length?`<div class="tw"><table style="min-width:0;margin-bottom:8px"><tr><th>Shortlist comparison</th><th>CPM</th><th>Floor</th><th>India reach</th><th>Metro %</th></tr>${sp.map(p=>`<tr><td>${p.name} (${p.type})</td><td>₹${p.cpm}</td><td>₹${p.floor}</td><td>${fmt(p.users)}</td><td>${sum(p.m).toFixed(0)}%</td></tr>`).join("")}</table></div><p class="note">Shortlist average CPM ₹${Math.round(sum(sp.map(p=>p.cpm))/sp.length)}</p>`:"";
+if($("dr").style.display==="block"&&open){const x=R.find(z=>z.p===open);show(x||{p:open,fr:fr(open,A)})}
+if(!R.length){const sg=[];Object.keys(OPT).forEach(k=>{if(A[k].length&&D.some(p=>pass(p,{...A,[k]:[]})))sg.push(LBL[k])});if((A.min!==""||A.max!=="")&&D.some(p=>pass(p,A,"cpm")))sg.push("Floor CPM");
+$("empty").innerHTML=`<p><b>No inventory matches your current selection.</b></p><p class="note">${sg.length?"Try loosening: "+sg.join(", ")+" — removing any one of these returns results.":"Try clearing several filters."}</p>`}else $("empty").innerHTML="";
+$("dq").innerHTML=(notes.length?notes.join("<br>"):"No duplicates or missing values found in loaded rows.")+"<br>"+D.filter(p=>p.flags.length).map(p=>`⚠ ${p.name}: ${p.flags}`).join("<br>")+`<br>Loaded: ${D.length} properties. Reach validated >0 for all.`}
+function bars(arr,labels,u,extra,sc=1){return arr.map((v,i)=>`<div class="bar"><span>${labels[i]}${extra?`<br><span class="note">${extra[i]}</span>`:""}</span><div><i style="width:${Math.min(100,v*sc)}%"></i></div><span>${v}% · ${fmt(u*v/100)}</span></div>`).join("")}
+function show(r){const p=r.p,m=p.m,u=p.users,mt=sum(m);open=p;
+const M=(f,v,s,c,how,src)=>`<details><summary><b>${f}</b>: ${v} — ${s} · <span class="${c}">${c}</span></summary><div class="note">Derivation: ${how}<br>Source: ${src}<br>Last verified: not independently verified (${new Date().toISOString().slice(0,10)} desk estimate)</div></details>`;
+const tn={sports:"sports-audience skew",news:"news-reader skew",finance:"finance/investor skew",ent:"general entertainment skew",drama:"short-drama female skew"}[p.tk];
+$("dr").style.display="block";$("dr").innerHTML=`<button class="btn" onclick="$('dr').style.display='none'">✕ Close</button><h2 style="font-size:20px;margin-top:10px">${p.name} <span class="tag">${p.type}</span></h2>
+${p.flags.length?`<p class="warn">⚠ ${p.flags.join("; ")}</p>`:""}
+<p>Platform: ${p.plat.join(", ")}<br>Environment: ${p.env.join(", ")} · Media: ${p.media.join(", ")}<br>CPM ₹${p.cpm} · Floor ₹${p.floor}<br>Geography: National (India)<br>Languages: ${p.lang.join(", ")}<br>Categories: ${p.cats.join(", ")}</p>
+<h2>Audience reach</h2><p>Total India reach: <b>${fmt(u)}</b> (input, subject to validation)<br>Top 8 metros: <b>${fmt(u*mt/100)}</b> (${mt.toFixed(1)}%)<br>Under current filters: <b>${fmt(r.fr)}</b> (${(r.fr/u*100).toFixed(1)}%)</p>
+<h2>Metro reach</h2>${bars(m,CITY,u,null,3)}
+<h2>Gender</h2>${bars(p.g,GEN,u)}<h2>Age</h2>${bars(p.a,AGES,u)}<h2>Household income</h2>${bars(p.i,INCS,u,INCR)}
+<h2>Affinities</h2>${p.aff.map(a=>`<span class="tag">${a}</span> `).join("")}
+<h2 style="margin-top:12px">Estimation methodology</h2>
+${M("Monthly users",fmt(u),"Provided","High","Taken from the SpendOptix CSV as given; not altered.","SpendOptix dataset")}
+${M("Gender","Female "+p.g[1]+"%","Estimated",p.known?"Medium":"Low",`Starting from a ${tn} archetype for this content category; shares sum to 100% and counts = reach × share.`,"Analyst assumption from category norms; no first-party panel")}
+${M("Age 25–34",p.a[1]+"%","Estimated","Low","Archetype age curve for the category (18–24 to 55+, sums to 100%). Skews younger for OTT/CTV, older for news.","Analyst assumption")}
+${M("Household income","Premium "+p.i[0]+"%","Estimated","Low","Archetype income split; finance skews premium, drama skews lower-middle. Sums to 100%.","Analyst assumption")}
+${M("Metro share",mt.toFixed(1)+"%","Estimated","Medium","Baseline city shares (Mumbai 9 … Ahmedabad 2) scaled ×"+(T[p.tk].mf*(p.type==="CTV"?1.3:1)).toFixed(2)+" for the category"+(p.type==="CTV"?" and CTV urban skew":"")+".","Analyst assumption on urban internet distribution")}
+${M("Affinities",p.aff.join(", "),"Estimated","Low","Mapped from content categories (e.g. Sports → Cricket fans, Auto intenders); not behavioural data.","Analyst assumption")}
+${M("Floor CPM","₹"+p.floor,"Estimated","Medium","65% of rate-card CPM, capped so it never exceeds the rate card.","Typical programmatic floor-to-rate-card ratio (assumption)")}
+${M("Languages",p.lang.join(", "),p.known?"Known":"Estimated",p.known?"Medium":"Low",p.known?"Languages from the public product listing; verify before use.":"Defaulted to Hindi + English; flagged, not researched.","Public product information / default")}
+${M("Filtered reach",fmt(r.fr),"Calculated","Low","Reach × gender share × age share × income share × metro share. Assumes independence between these dimensions — not measured joint reach.","Calculation")}`}
+$("ap").onclick=()=>{A=JSON.parse(JSON.stringify(S));pg=0;render()};
+function validate(){let ok=0,tot=0,bad=[];const t=(c,m)=>{tot++;c?ok++:bad.push(m)};
+D.forEach(p=>{const s=a=>sum(a)===100;t(s(p.g)&&s(p.a)&&s(p.i),p.name+": shares do not total 100%");t(p.floor<=p.cpm,p.name+": floor > CPM");t(p.users>0&&sum(p.m)>0,p.name+": zero reach");t(Math.abs(sum(p.g.map(x=>p.users*x/100))-p.users)<1,p.name+": gender counts ≠ reach")});
+$("vt").innerHTML=`Validation: ${ok}/${tot} checks passed (shares = 100%, floor ≤ CPM, reach > 0, gender counts = reach)`+(bad.length?"<br>"+bad.join("<br>"):"")}
+function brief(){const l=$("br").value.toLowerCase(),n=mk(),nw=l.replace(/women|woman|female/g,"");
+if(/women|woman|female|ladies/.test(l))n.gen.push("Female");if(/\b(men|man|male)\b/.test(nw))n.gen.push("Male");
+[[/18\s*[-–]\s*24/,0],[/25\s*[-–]\s*34/,1],[/35\s*[-–]\s*44/,2],[/45\s*[-–]\s*54/,3],[/55\+|55 plus/,4]].forEach(([r,i])=>{if(r.test(l))n.age.push(AGES[i])});
+if(/premium|affluent/.test(l))n.inc.push("Premium");if(/upper[- ]middle/.test(l))n.inc.push("Upper-Middle");
+CITY.forEach(c=>{if(l.includes(c.toLowerCase())||(c==="Bengaluru"&&/bangalore/.test(l))||(c==="Mumbai"&&/bombay/.test(l)))n.geo.push(c)});
+if(/top\s*8\s*metro|metros/.test(l))n.geo.push("Top 8 metros");if(/national|pan[- ]india/.test(l))n.geo.push("National");
+OPT.lang.forEach(x=>{if(l.includes(x.toLowerCase()))n.lang.push(x)});
+if(/video/.test(l))n.media.push("Video");if(/display|banner/.test(l))n.media.push("Display");
+if(/\bctv\b|smart tv/.test(l))n.plat.push("CTV/Smart TV");if(/android/.test(l))n.plat.push("Android");if(/\bios\b|iphone/.test(l))n.plat.push("iOS");
+OPT.cat.forEach(x=>{if(new RegExp("\\b"+x.toLowerCase()).test(l))n.cat.push(x)});
+OPT.aff.forEach(x=>{const k=x==="News consumers"?"news consumers":x.split(" ")[0].toLowerCase();if(l.includes(k))n.aff.push(x)});
+const m=l.match(/(?:below|under|less than|up to|max|<)\s*₹?\s*(\d+)/);if(m)n.max=m[1];const m2=l.match(/(?:above|over|more than|min|>)\s*₹?\s*(\d+)/);if(m2)n.min=m2[1];
+S=n;drawF();const c=Object.keys(OPT).reduce((a,k)=>a+n[k].length,0)+(n.max!==""?1:0)+(n.min!==""?1:0);
+$("bn").textContent=c?`Suggested ${c} filter value(s) below — review, edit, then press Apply. (CPM limit applies to Floor CPM.)`:"No filters recognised — try naming gender, age, cities, languages, media or a CPM limit."}
+$("bf").onclick=brief;
+$("cl").onclick=()=>{S=mk();A=mk();drawF();render()};
+$("q").oninput=()=>{pg=0;render()};$("nv1").onclick=()=>{view="all";$("nv1").className="btn on";$("nv2").className="btn";render()};$("nv2").onclick=()=>{view="sl";$("nv2").className="btn on";$("nv1").className="btn";render()};
+$("exp").onclick=()=>{const h=["Property","Type","Platform","Media","Category","Languages","CPM","Floor CPM","India reach","Filtered reach","Metro reach %","Confidence"];
+const l=[h.join(",")].concat(window.CUR.map(r=>{const p=r.p;return [p.name,p.type,p.plat.join("|"),p.media.join("|"),p.cats.join("|"),p.lang.join("|"),p.cpm,p.floor,Math.round(p.users),Math.round(r.fr),sum(p.m).toFixed(1),p.conf].map(v=>`"${v}"`).join(",")}));
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([l.join("\n")],{type:"text/csv"}));a.download="spendoptix_inventory.csv";a.click()};
+$("ld").onclick=()=>{const r=parse($("csv").value);if(r.length){build(r);render()}};
+function bud(){const b=+$("bu").value,c=+$("bc").value;$("bi").textContent=c>0?Math.round(b/c*1000).toLocaleString("en-IN"):"–"}
+$("bu").oninput=$("bc").oninput=bud;bud();
+S=mk();A=mk();build(parse(SEED));drawF();render();
+</script></body></html>

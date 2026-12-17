@@ -1,0 +1,31 @@
+﻿id,property_name,gender_total_pct,age_total_pct,income_total_pct,floor_cpm_le_cpm,metro_total_matches_top8,base_user_count_positive
+SPX-01,JioHotstar,100,100,100,True,True,True
+SPX-02,DramaBox,100,100,100,True,True,True
+SPX-03,Hindi News:Aaj Tak Live TV App,100,100,100,True,True,True
+SPX-04,ZEE5,100,100,100,True,True,True
+SPX-05,Viki,100,100,100,True,True,True
+SPX-06,JioTV+,100,100,100,True,True,True
+SPX-07,Sun NXT,100,100,100,True,True,True
+SPX-08,Plex,100,100,100,True,True,True
+SPX-09,Soda Reels,100,100,100,True,True,True
+SPX-10,Fun Drama,100,100,100,True,True,True
+SPX-11,Coolita Channel,100,100,100,True,True,True
+SPX-12,JioHotstar,100,100,100,True,True,True
+SPX-13,JioTV+,100,100,100,True,True,True
+SPX-14,Browser TV Web - BrowseHere,100,100,100,True,True,True
+SPX-15,TCL CHANNEL,100,100,100,True,True,True
+SPX-16,Jio Setup Box,100,100,100,True,True,True
+SPX-17,Xiaomi TV+,100,100,100,True,True,True
+SPX-18,SAMSUNG TV PLUS,100,100,100,True,True,True
+SPX-19,ZEE5,100,100,100,True,True,True
+SPX-20,MovieArk,100,100,100,True,True,True
+SPX-21,moneycontrol.com,100,100,100,True,True,True
+SPX-22,newsbytesapp.com,100,100,100,True,True,True
+SPX-23,cricbuzz.com,100,100,100,True,True,True
+SPX-24,navbharattimes.indiatimes.com,100,100,100,True,True,True
+SPX-25,learncbse.in,100,100,100,True,True,True
+SPX-26,hindustantimes.com,100,100,100,True,True,True
+SPX-27,livehindustan.com,100,100,100,True,True,True
+SPX-28,jagran.com,100,100,100,True,True,True
+SPX-29,eenadu.net,100,100,100,True,True,True
+SPX-30,aajtak.in,100,100,100,True,True,True

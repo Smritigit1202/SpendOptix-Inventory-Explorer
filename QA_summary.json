@@ -1,0 +1,13 @@
+{
+  "records": 30,
+  "types": {
+    "OTT": 10,
+    "CTV": 10,
+    "Web": 10
+  },
+  "all_gender_sum_100": true,
+  "all_age_sum_100": true,
+  "all_income_sum_100": true,
+  "all_floor_le_cpm": true,
+  "all_metro_sums_match": true
+}
